@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. WIZARD ACTION (must be defined first) ── -->
+    <record id="action_instagram_post_wizard" model="ir.actions.act_window">
+        <field name="name">Publish New Post</field>
+        <field name="res_model">instagram.post.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ── 2. WIZARD FORM VIEW ── -->
+    <record id="view_instagram_post_wizard_form" model="ir.ui.view">
+        <field name="name">instagram.post.wizard.form</field>
+        <field name="model">instagram.post.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Publish New Post">
+                <group>
+                    <field name="account_id"/>
+                    <field name="image_url"
+                           placeholder="https://yoursite.com/image.jpg"/>
+                    <field name="caption"
+                           placeholder="Write your caption..."/>
+                </group>
+                <footer>
+                    <button name="action_publish"
+                            string="Publish to Instagram"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── 3. POSTS LIST VIEW ── -->
+    <record id="view_instagram_post_list" model="ir.ui.view">
+        <field name="name">instagram.post.list</field>
+        <field name="model">instagram.post</field>
+        <field name="arch" type="xml">
+            <tree string="Instagram Posts">
+                <field name="account_id"/>
+                <field name="media_type"/>
+                <field name="caption"/>
+                <field name="like_count"/>
+                <field name="comments_count"/>
+                <field name="timestamp"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ── 4. ACCOUNT FORM VIEW ── -->
+    <record id="view_instagram_account_form" model="ir.ui.view">
+        <field name="name">instagram.account.form</field>
+        <field name="model">instagram.account</field>
+        <field name="arch" type="xml">
+            <form string="Instagram Account">
+                <header>
+                    <button name="action_connect_instagram"
+                            string="Connect Instagram"
+                            type="object"
+                            class="btn-primary"
+                            invisible="is_connected"/>
+
+                    <button name="action_fetch_posts"
+                            string="Fetch Posts"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="not is_connected"/>
+
+                    <button name="%(action_instagram_post_wizard)d"
+                            string="New Post"
+                            type="action"
+                            class="btn-primary"
+                            invisible="not is_connected"/>
+
+                    <button name="action_disconnect"
+                            string="Disconnect"
+                            type="object"
+                            class="btn-danger"
+                            invisible="not is_connected"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="disconnected,connected"/>
+                </header>
+                <sheet>
+                    <group string="Account Info">
+                        <field name="name"/>
+                        <field name="username"/>
+                        <field name="instagram_id"/>
+                        <field name="followers_count"/>
+                    </group>
+                    <group string="Token Info">
+                        <field name="is_connected"/>
+                        <field name="token_expiry"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── 5. ACCOUNT LIST VIEW ── -->
+    <record id="view_instagram_account_list" model="ir.ui.view">
+        <field name="name">instagram.account.list</field>
+        <field name="model">instagram.account</field>
+        <field name="arch" type="xml">
+            <tree string="Instagram Accounts">
+                <field name="name"/>
+                <field name="username"/>
+                <field name="followers_count"/>
+                <field name="state"/>
+                <field name="token_expiry"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ── 6. MENU ── -->
+    <record id="action_instagram_account" model="ir.actions.act_window">
+        <field name="name">Instagram Accounts</field>
+        <field name="res_model">instagram.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_instagram_root"
+              name="Instagram"
+              sequence="90"/>
+
+    <menuitem id="menu_instagram_accounts"
+              name="Accounts"
+              parent="menu_instagram_root"
+              action="action_instagram_account"/>
+
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Patient Form View -->
+
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <sheet>
+
+                    <group col="3">
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                    </group>
+
+                    <group col="2">
+                        <field name="phone"/>
+                        <field name="address"/>
+                    </group>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+    <!-- Patient Tree View -->
+
+    <record id="view_patient_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <tree>
+                <field name="name" optional="show"/>
+                <field name="age" optional="show"/>
+                <field name="gender" optional="show"/>
+                <field name="phone" optional="hide"/>
+                <field name="address" optional="hide"/>
+            </tree>
+
+        </field>
+    </record>
+
+
+    <record id="view_patient_kanban" model="ir.ui.view">
+        <field name="name">hospital.patient.kanban</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card">
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+
+                            <div>Age:
+                                <field name="age"/>
+                            </div>
+                            <div>Gender:
+                                <field name="gender"/>
+                            </div>
+                            <div>Phone:
+                                <field name="phone"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+
+        </field>
+    </record>
+    <!-- Action -->
+
+    <record id="action_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+
+    <!-- Menu Action -->
+
+    <menuitem id="menu_patient_action"
+              name="Patients"
+              parent="hospital_patient_menu"
+              action="action_patient"/>
+
+</odoo>

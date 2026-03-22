@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_instagram_account,instagram.account,model_instagram_account,,1,1,1,1
+access_instagram_post,instagram.post,model_instagram_post,,1,1,1,1
+access_instagram_post_wizard,instagram.post.wizard,model_instagram_post_wizard,,1,1,1,1

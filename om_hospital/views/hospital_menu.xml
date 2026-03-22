@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+
+        <menuitem id="hospital_main_menu" name="Hospital" sequence="1"/>
+
+        <menuitem id="hospital_patient_menu"
+                  name="Patients"
+                  parent="hospital_main_menu" sequence="1"/>
+
+
+
+    </data>
+</odoo>
